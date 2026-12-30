@@ -176,6 +176,14 @@ export default {
     }
   },
 
+  beforeDatasetsDraw: function(chart) {
+    // Chart.js can draw before the first dataset update when animations are disabled.
+    var model = chart[MODEL_KEY];
+    if (!model.loaded || model.delayed) {
+      return false;
+    }
+  },
+
   destroy: function(chart) {
     unwatch(chart);
   }
